@@ -1,0 +1,214 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: var(--transition-smooth);
+  padding: 1rem 0;
+  background: linear-gradient(135deg, var(--color-chocolate) 0%, var(--color-chocolate-light) 100%);
+  border-bottom: 2px solid var(--color-gold);
+  overflow: visible !important;
+}
+
+.navbar.scrolled {
+  padding: 0.75rem 0;
+  border-radius: 0;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  background: linear-gradient(135deg, var(--color-chocolate) 0%, var(--color-chocolate-light) 100%);
+  border-bottom: 2px solid var(--color-gold);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-milk);
+  letter-spacing: -0.5px;
+}
+
+[data-theme='dark'] .nav-logo {
+  color: var(--color-milk);
+}
+
+.nav-links-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav-links-desktop {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--color-milk);
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+[data-theme='dark'] .nav-link {
+  color: var(--color-milk);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-gold);
+  transition: var(--transition-smooth);
+}
+
+[data-theme='dark'] .nav-link::after {
+  background: var(--color-gold);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--color-gold);
+}
+
+[data-theme='dark'] .nav-link.active {
+  color: var(--color-gold);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.theme-toggle, .cart-btn, .mobile-menu-btn {
+  background: none;
+  border: none;
+  color: var(--color-milk);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+[data-theme='dark'] .theme-toggle, 
+[data-theme='dark'] .cart-btn, 
+[data-theme='dark'] .mobile-menu-btn {
+  color: var(--color-milk);
+}
+
+.theme-toggle:hover, .cart-btn:hover {
+  color: var(--color-gold);
+}
+
+[data-theme='dark'] .theme-toggle:hover, 
+[data-theme='dark'] .cart-btn:hover {
+  color: var(--color-gold);
+}
+
+.cart-btn {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--color-chocolate);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme='dark'] .cart-badge {
+  background: var(--color-gold);
+  color: var(--color-chocolate);
+}
+
+.mobile-menu-btn {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-btn {
+    display: none;
+  }
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 1rem;
+  right: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 20px;
+  margin-top: 0.5rem;
+  z-index: 1001;
+  background: var(--color-chocolate);
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+[data-theme='dark'] .mobile-menu {
+  background: var(--color-cream-dark);
+  border: 1px solid var(--glass-border);
+}
+
+@media (min-width: 768px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+.mobile-nav-link {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-milk);
+  text-align: center;
+  padding: 0.8rem;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+
+[data-theme='dark'] .mobile-nav-link {
+  color: var(--color-gold);
+}
+
+.mobile-nav-link:hover, .mobile-nav-link.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-gold);
+}
+
+[data-theme='dark'] .mobile-nav-link:hover, 
+[data-theme='dark'] .mobile-nav-link.active {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--color-gold-light);
+}

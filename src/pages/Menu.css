@@ -1,0 +1,206 @@
+.menu-page {
+  padding-bottom: 6rem;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Background elements for depth */
+.menu-page::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--color-rose) 0%, transparent 70%);
+  opacity: 0.05;
+  filter: blur(60px);
+  z-index: -1;
+}
+
+.page-header {
+  text-align: center;
+  padding: clamp(3rem, 10vw, 5rem) 0 2.5rem;
+}
+
+.page-header h1 {
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  margin-bottom: 0.75rem;
+  line-height: 1.1;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Controls Section */
+.menu-controls {
+  padding: 1rem;
+  margin-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border-radius: 30px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 992px) {
+  .menu-controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+  }
+}
+
+/* Categories */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.category-btn {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.category-btn:hover {
+  background: rgba(74, 43, 29, 0.05);
+  border-color: var(--color-chocolate);
+}
+
+.category-btn.active {
+  background: var(--color-chocolate);
+  color: white;
+  border-color: var(--color-chocolate);
+  box-shadow: 0 4px 15px rgba(74, 43, 29, 0.2);
+}
+
+[data-theme='dark'] .category-btn.active {
+  background: var(--color-gold);
+  color: var(--bg-main);
+  border-color: var(--color-gold);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid transparent;
+  border-radius: 50px;
+  padding: 0.6rem 1.5rem;
+  width: 100%;
+  max-width: 350px;
+  transition: var(--transition-smooth);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.search-bar:focus-within {
+  background: white;
+  border-color: var(--color-chocolate);
+  box-shadow: 0 0 0 4px rgba(74, 43, 29, 0.1);
+}
+
+[data-theme='dark'] .search-bar {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme='dark'] .search-bar:focus-within {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.search-icon {
+  color: var(--text-muted);
+  margin-right: 0.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Products Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  perspective: 1200px;
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: 6rem 2rem;
+  background: var(--glass-bg);
+  border-radius: 30px;
+  border: 1px solid var(--glass-border);
+}
+
+.no-results-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.5;
+}
+
+.no-results h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.no-results p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 4rem 0 3rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .search-bar {
+    max-width: 100%;
+  }
+}
+
+

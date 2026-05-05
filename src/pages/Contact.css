@@ -1,0 +1,251 @@
+.contact-page {
+  padding-bottom: 6rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Page Header Upgrade */
+.page-header {
+  text-align: center;
+  padding: clamp(3rem, 10vw, 5rem) 0 3rem;
+}
+
+.page-header h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+.page-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  margin-bottom: 6rem;
+}
+
+@media (min-width: 992px) {
+  .contact-layout {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-card {
+  display: flex;
+  gap: 1.5rem;
+  padding: 2rem;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.info-card:hover {
+  transform: translateX(10px);
+  border-color: var(--color-chocolate);
+}
+
+.info-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  background: var(--color-primary-light);
+  color: var(--color-chocolate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme='dark'] .info-icon {
+  background: var(--color-gold);
+  color: var(--bg-main);
+}
+
+.info-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.info-card p {
+  color: var(--text-muted);
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Form Container */
+.contact-form-container {
+  padding: 3rem;
+}
+
+@media (max-width: 768px) {
+  .contact-form-container {
+    padding: 2rem 1.2rem;
+  }
+}
+
+.contact-form-container h2 {
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding-left: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 1.2rem;
+  border-radius: 15px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: var(--transition-smooth);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-chocolate);
+  background: white;
+  box-shadow: 0 0 0 4px var(--color-primary-light);
+}
+
+[data-theme='dark'] .form-group input,
+[data-theme='dark'] .form-group textarea {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme='dark'] .form-group input:focus,
+[data-theme='dark'] .form-group textarea:focus {
+  border-color: var(--color-gold);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+/* Map Container */
+.map-container {
+  padding: 1rem;
+  border-radius: 30px;
+  overflow: hidden;
+  height: 450px;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+
+/* Floating WhatsApp Advanced */
+.floating-wa-wrapper {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+  z-index: 1000;
+}
+
+.wa-tooltip {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.wa-tooltip span {
+  color: #25D366;
+}
+
+.floating-wa {
+  width: 70px;
+  height: 70px;
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.floating-wa svg {
+  z-index: 2;
+}
+
+.wa-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #25D366;
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.6;
+  animation: wa-pulse-ani 2s infinite;
+}
+
+@keyframes wa-pulse-ani {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.floating-wa:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+}
+
+@media (max-width: 768px) {
+  .floating-wa-wrapper {
+    bottom: 25px;
+    right: 25px;
+  }
+  .floating-wa {
+    width: 60px;
+    height: 60px;
+  }
+  .wa-tooltip {
+    display: none; /* Hide tooltip on small mobile */
+  }
+}
+
